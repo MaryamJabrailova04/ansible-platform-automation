@@ -1,0 +1,33 @@
+---
+- name: Apply Linux server baseline
+  hosts: managed_servers
+  gather_facts: true
+  become: true
+
+  serial:
+    - 1
+    - 5
+    - 20
+    - "25%"
+
+  max_fail_percentage: 10
+  any_errors_fatal: false
+
+  pre_tasks:
+    - name: Confirm target host
+      ansible.builtin.debug:
+        msg: >-
+          Applying baseline to {{ inventory_hostname }}
+          running {{ ansible_facts['distribution'] }}
+          {{ ansible_facts['distribution_version'] }}
+
+  roles:
+    - role: os_discovery
+      tags:
+        - discovery
+        - always
+
+    - role: package_management
+      tags:
+        - packages
+        - baseline

@@ -1,0 +1,24 @@
+# Python virtual environment
+.venv/
+
+# Ansible temporary files
+*.retry
+.ansible/
+
+# Sensitive files
+.vault_pass
+*.pem
+*.key
+
+# Generated reports
+artifacts/reports/*.json
+artifacts/reports/*.csv
+artifacts/reports/*.html
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

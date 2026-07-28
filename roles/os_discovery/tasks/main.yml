@@ -1,0 +1,60 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/os_discovery
+#
+#
+- name: Validate supported operating system family
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['os_family'] in os_discovery_supported_families
+    fail_msg: >-
+      Unsupported operating system family:
+      {{ ansible_facts['os_family'] }}.
+      Distribution:
+      {{ ansible_facts['distribution'] }}
+      {{ ansible_facts['distribution_version'] }}
+    success_msg: >-
+      Supported system detected:
+      {{ ansible_facts['distribution'] }}
+      {{ ansible_facts['distribution_version'] }}
+
+- name: Validate supported Linux distribution
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['distribution'] in os_discovery_supported_distributions
+    fail_msg: >-
+      Distribution is not currently approved:
+      {{ ansible_facts['distribution'] }}
+      {{ ansible_facts['distribution_version'] }}
+    success_msg: >-
+      Approved distribution:
+      {{ ansible_facts['distribution'] }}
+      {{ ansible_facts['distribution_version'] }}
+
+- name: Group hosts by operating system family
+  ansible.builtin.group_by:
+    key: "os_family_{{ ansible_facts['os_family'] | lower }}"
+
+- name: Group hosts by distribution
+  ansible.builtin.group_by:
+    key: >-
+      distribution_{{ ansible_facts['distribution'] | lower | replace(' ', '_') }}
+
+- name: Group hosts by distribution and major version
+  ansible.builtin.group_by:
+    key: >-
+      distribution_{{ ansible_facts['distribution'] | lower | replace(' ', '_') }}_
+      {{- ansible_facts['distribution_major_version'] }}
+
+- name: Show discovered host information
+  ansible.builtin.debug:
+    msg:
+      inventory_hostname: "{{ inventory_hostname }}"
+      hostname: "{{ ansible_facts['hostname'] }}"
+      distribution: "{{ ansible_facts['distribution'] }}"
+      distribution_version: "{{ ansible_facts['distribution_version'] }}"
+      os_family: "{{ ansible_facts['os_family'] }}"
+      package_manager: "{{ ansible_facts['pkg_mgr'] }}"
+      architecture: "{{ ansible_facts['architecture'] }}"
+      kernel: "{{ ansible_facts['kernel'] }}"
+      service_manager: "{{ ansible_facts['service_mgr'] }}"

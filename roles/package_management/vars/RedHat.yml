@@ -1,0 +1,12 @@
+---
+package_management_os_packages:
+  - ca-certificates
+  - gnupg2
+  - net-tools
+  - bind-utils
+  - iproute
+  - procps-ng
+  - cronie
+
+package_management_cron_service: crond
+package_management_firewall_package: firewalld

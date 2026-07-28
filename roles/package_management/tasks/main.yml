@@ -1,0 +1,35 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/package_management
+
+
+- name: Load package variables for detected operating system family
+  ansible.builtin.include_vars:
+    file: "{{ ansible_facts['os_family'] }}.yml"
+
+- name: Update APT package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_facts['pkg_mgr'] == 'apt'
+
+- name: Update DNF package metadata
+  ansible.builtin.dnf:
+    update_cache: true
+  when: ansible_facts['pkg_mgr'] == 'dnf'
+
+- name: Install common cross-platform packages
+  ansible.builtin.package:
+    name: "{{ package_management_common_packages }}"
+    state: present
+
+- name: Install operating-system-specific packages
+  ansible.builtin.package:
+    name: "{{ package_management_os_packages }}"
+    state: present
+
+- name: Ensure cron service is enabled and running
+  ansible.builtin.service:
+    name: "{{ package_management_cron_service }}"
+    state: started
+    enabled: true

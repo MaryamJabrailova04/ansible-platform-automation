@@ -1,0 +1,11 @@
+---
+os_discovery_supported_families:
+  - Debian
+  - RedHat
+
+os_discovery_supported_distributions:
+  - Ubuntu
+  - Debian
+  - Rocky
+  - AlmaLinux
+  - RedHat

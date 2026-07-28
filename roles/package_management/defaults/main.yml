@@ -1,0 +1,13 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/package_management
+
+package_management_common_packages:
+  - curl
+  - git
+  - vim
+  - wget
+  - unzip
+  - tar
+  - rsync
+  - lsof

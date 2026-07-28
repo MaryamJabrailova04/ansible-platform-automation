@@ -1,0 +1,9 @@
+---
+- name: Discover and classify managed Linux servers
+  hosts: managed_servers
+  gather_facts: true
+  become: false
+
+  roles:
+    - role: os_discovery
+

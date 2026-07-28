@@ -1,0 +1,12 @@
+---
+package_management_os_packages:
+  - ca-certificates
+  - gnupg
+  - net-tools
+  - dnsutils
+  - iproute2
+  - procps
+  - cron
+
+package_management_cron_service: cron
+package_management_firewall_package: ufw
