@@ -1,0 +1,20 @@
+---
+baseline_environment: dev
+baseline_project_name: ansible-linux-baseline
+
+baseline_admin_group: ansible-managed
+
+baseline_directories:
+  - /etc/ansible-baseline
+  - /var/log/ansible-baseline
+
+baseline_motd_enabled: true
+
+baseline_common_packages:
+  - curl
+  - git
+  - vim
+  - unzip
+  - tar
+  - rsync
+  - ca-certificates

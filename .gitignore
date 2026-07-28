@@ -1,5 +1,7 @@
 # Python virtual environment
 .venv/
+__pycache__/
+*.pyc
 
 # Ansible temporary files
 *.retry
@@ -14,6 +16,7 @@
 artifacts/reports/*.json
 artifacts/reports/*.csv
 artifacts/reports/*.html
+!artifacts/reports/.gitkeep
 
 # IDE files
 .vscode/
@@ -22,3 +25,5 @@ artifacts/reports/*.html
 # Operating system files
 .DS_Store
 Thumbs.db
+
+*.log

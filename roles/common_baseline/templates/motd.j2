@@ -1,0 +1,16 @@
+============================================================
+ Managed Linux Server
+============================================================
+
+This server is managed by Ansible.
+
+Project: {{ baseline_project_name }}
+Environment: {{ baseline_environment }}
+Inventory hostname: {{ inventory_hostname }}
+System hostname: {{ ansible_facts['hostname'] }}
+Distribution: {{ ansible_facts['distribution'] }}
+Version: {{ ansible_facts['distribution_version'] }}
+OS family: {{ ansible_facts['os_family'] }}
+
+Unauthorized changes may be overwritten by automation.
+============================================================

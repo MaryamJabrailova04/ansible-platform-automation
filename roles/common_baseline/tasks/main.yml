@@ -1,0 +1,33 @@
+---
+- name: Ensure common baseline directories exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ common_baseline_owner }}"
+    group: "{{ common_baseline_group }}"
+    mode: "{{ common_baseline_directory_mode }}"
+  loop: "{{ baseline_directories }}"
+  when:
+    - common_baseline_enabled
+
+- name: Create Ansible managed marker
+  ansible.builtin.template:
+    src: managed.j2
+    dest: "{{ common_baseline_marker_path }}"
+    owner: "{{ common_baseline_owner }}"
+    group: "{{ common_baseline_group }}"
+    mode: "{{ common_baseline_file_mode }}"
+  when:
+    - common_baseline_enabled
+
+- name: Configure managed server MOTD
+  ansible.builtin.template:
+    src: motd.j2
+    dest: "{{ common_baseline_motd_path }}"
+    owner: "{{ common_baseline_owner }}"
+    group: "{{ common_baseline_group }}"
+    mode: "{{ common_baseline_file_mode }}"
+    backup: true
+  when:
+    - common_baseline_enabled
+    - baseline_motd_enabled

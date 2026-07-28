@@ -1,0 +1,8 @@
+---
+validation_required_directories:
+  - /etc/ansible-baseline
+  - /var/log/ansible-baseline
+
+validation_required_files:
+  - /etc/ansible-baseline/managed
+  - /etc/motd

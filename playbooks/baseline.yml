@@ -31,3 +31,12 @@
       tags:
         - packages
         - baseline
+
+    - role: common_baseline
+      tags:
+        - baseline
+
+    - role: validation
+      tags:
+        - validation
+        - verify

@@ -1,0 +1,38 @@
+---
+- name: Check required baseline directories
+  ansible.builtin.stat:
+    path: "{{ item }}"
+  loop: "{{ validation_required_directories }}"
+  register: validation_directory_results
+
+- name: Verify required baseline directories exist
+  ansible.builtin.assert:
+    that:
+      - item.stat.exists
+      - item.stat.isdir
+    fail_msg: >-
+      Required directory is missing:
+      {{ item.item }}
+    success_msg: >-
+      Required directory exists:
+      {{ item.item }}
+  loop: "{{ validation_directory_results.results }}"
+
+- name: Check required baseline files
+  ansible.builtin.stat:
+    path: "{{ item }}"
+  loop: "{{ validation_required_files }}"
+  register: validation_file_results
+
+- name: Verify required baseline files exist
+  ansible.builtin.assert:
+    that:
+      - item.stat.exists
+      - item.stat.isreg
+    fail_msg: >-
+      Required file is missing:
+      {{ item.item }}
+    success_msg: >-
+      Required file exists:
+      {{ item.item }}
+  loop: "{{ validation_file_results.results }}"
