@@ -1,0 +1,20 @@
+#SPDX-License-Identifier: MIT-0
+# defaults file for roles/user_management
+
+---
+user_management_enabled: true
+
+automation_user_name: ansible
+automation_user_comment: Ansible Automation Account
+automation_user_shell: /bin/bash
+automation_user_create_home: true
+
+automation_user_public_key: ""
+
+automation_user_passwordless_sudo: true
+
+automation_user_ssh_directory_mode: "0700"
+automation_user_authorized_keys_mode: "0600"
+
+automation_user_sudoers_path: >-
+  /etc/sudoers.d/90-{{ automation_user_name }}

@@ -36,3 +36,55 @@
       Required file exists:
       {{ item.item }}
   loop: "{{ validation_file_results.results }}"
+- name: Query automation user account
+  ansible.builtin.getent:
+    database: passwd
+    key: "{{ automation_user_name }}"
+
+- name: Verify automation user exists
+  ansible.builtin.assert:
+    that:
+      - automation_user_name in ansible_facts.getent_passwd
+    fail_msg: >-
+      Automation user {{ automation_user_name }} does not exist.
+    success_msg: >-
+      Automation user {{ automation_user_name }} exists.
+
+- name: Check automation user authorized keys
+  ansible.builtin.stat:
+    path: "/home/{{ automation_user_name }}/.ssh/authorized_keys"
+  register: validation_authorized_keys
+
+- name: Verify automation user authorized keys
+  ansible.builtin.assert:
+    that:
+      - validation_authorized_keys.stat.exists
+      - validation_authorized_keys.stat.isreg
+      - validation_authorized_keys.stat.pw_name == automation_user_name
+    fail_msg: >-
+      The authorized_keys file for {{ automation_user_name }}
+      is missing or has an incorrect owner.
+    success_msg: >-
+      The authorized_keys file for {{ automation_user_name }}
+      exists with the correct owner.
+
+- name: Check automation user sudoers file
+  ansible.builtin.stat:
+    path: "{{ automation_user_sudoers_path }}"
+  register: validation_sudoers_file
+
+- name: Verify automation user sudoers file
+  ansible.builtin.assert:
+    that:
+      - validation_sudoers_file.stat.exists
+      - validation_sudoers_file.stat.isreg
+      - validation_sudoers_file.stat.mode == "0440"
+      - validation_sudoers_file.stat.pw_name == "root"
+    fail_msg: >-
+      The sudoers file for {{ automation_user_name }}
+      is missing or incorrectly configured.
+    success_msg: >-
+      The sudoers file for {{ automation_user_name }}
+      exists with secure permissions.
+  when:
+    - automation_user_passwordless_sudo

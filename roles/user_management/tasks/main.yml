@@ -1,0 +1,64 @@
+#SPDX-License-Identifier: MIT-0
+# tasks file for roles/user_management
+---
+- name: Validate automation user public key
+  ansible.builtin.assert:
+    that:
+      - automation_user_public_key | length > 20
+      - automation_user_public_key is match('^ssh-')
+    fail_msg: >-
+      automation_user_public_key is missing or invalid.
+      Add the public SSH key to the inventory group variables.
+    success_msg: Automation user public key is configured.
+  when:
+    - user_management_enabled
+
+- name: Determine administrative group
+  ansible.builtin.set_fact:
+    automation_user_admin_group: >-
+      {{
+        'sudo'
+        if ansible_facts['os_family'] == 'Debian'
+        else 'wheel'
+      }}
+  when:
+    - user_management_enabled
+- name: Check administrative group
+  ansible.builtin.getent:
+    database: group
+    key: "{{ automation_user_admin_group }}"
+  when:
+    - user_management_enabled
+- name: Ensure automation user exists
+  ansible.builtin.user:
+    name: "{{ automation_user_name }}"
+    comment: "{{ automation_user_comment }}"
+    shell: "{{ automation_user_shell }}"
+    create_home: "{{ automation_user_create_home }}"
+    groups:
+      - "{{ automation_user_admin_group }}"
+    append: true
+    state: present
+  when:
+    - user_management_enabled
+- name: Install automation user SSH public key
+  ansible.posix.authorized_key:
+    user: "{{ automation_user_name }}"
+    key: "{{ automation_user_public_key }}"
+    state: present
+    manage_dir: true
+    exclusive: false
+  when:
+    - user_management_enabled
+- name: Configure passwordless sudo for automation user
+  ansible.builtin.copy:
+    dest: "{{ automation_user_sudoers_path }}"
+    content: |
+      {{ automation_user_name }} ALL=(ALL:ALL) NOPASSWD: ALL
+    owner: root
+    group: root
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s
+  when:
+    - user_management_enabled
+    - automation_user_passwordless_sudo

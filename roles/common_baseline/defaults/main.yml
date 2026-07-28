@@ -1,11 +1,19 @@
 ---
 common_baseline_enabled: true
 
+baseline_project_name: ansible-linux-baseline
+
 common_baseline_owner: root
 common_baseline_group: root
 
 common_baseline_directory_mode: "0755"
 common_baseline_file_mode: "0644"
+
+baseline_directories:
+  - /etc/ansible-baseline
+  - /var/log/ansible-baseline
+
+baseline_motd_enabled: true
 
 common_baseline_motd_path: /etc/motd
 common_baseline_marker_path: /etc/ansible-baseline/managed

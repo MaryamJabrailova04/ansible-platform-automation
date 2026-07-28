@@ -1,0 +1,15 @@
+---
+
+baseline_project_name: ansible-linux-baseline
+baseline_environment: lab
+
+user_management_enabled: true
+
+automation_user_name: ansible
+automation_user_comment: Ansible Automation Account
+automation_user_shell: /bin/bash
+automation_user_create_home: true
+
+automation_user_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAAbroopEKzwKmBXCU3h2aEnveFXTtI/dRr5zy9BvjlV ansible-automation"
+
+automation_user_passwordless_sudo: true

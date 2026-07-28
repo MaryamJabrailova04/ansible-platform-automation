@@ -36,6 +36,11 @@
       tags:
         - baseline
 
+    - role: user_management
+      tags:
+        - users
+        - access
+
     - role: validation
       tags:
         - validation
