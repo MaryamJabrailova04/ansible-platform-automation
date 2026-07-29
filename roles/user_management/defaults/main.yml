@@ -17,4 +17,4 @@ automation_user_ssh_directory_mode: "0700"
 automation_user_authorized_keys_mode: "0600"
 
 automation_user_sudoers_path: >-
-  /etc/sudoers.d/90-{{ automation_user_name }}
+  /etc/sudoers.d/ansible-{{ automation_user_name }}
