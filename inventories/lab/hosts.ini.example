@@ -1,0 +1,10 @@
+[managed_servers]
+server01 ansible_host=192.168.79.133
+server02 ansible_host=192.168.79.135
+
+[managed_servers:vars]
+ansible_user=ansible
+ansible_port=22
+ansible_ssh_private_key_file=~/.ssh/ansible_ed25519
+ansible_become=true
+ansible_become_method=sudo
