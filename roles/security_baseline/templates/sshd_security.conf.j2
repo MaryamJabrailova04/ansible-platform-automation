@@ -1,0 +1,20 @@
+# {{ ansible_managed }}
+#
+# Managed by the ansible-linux-baseline project.
+# Manual changes may be overwritten.
+
+PermitRootLogin {{ security_ssh_permit_root_login }}
+PasswordAuthentication {{ security_ssh_password_authentication }}
+PubkeyAuthentication {{ security_ssh_pubkey_authentication }}
+KbdInteractiveAuthentication {{ security_ssh_kbd_interactive_authentication }}
+PermitEmptyPasswords {{ security_ssh_permit_empty_passwords }}
+
+MaxAuthTries {{ security_ssh_max_auth_tries }}
+LoginGraceTime {{ security_ssh_login_grace_time }}
+
+X11Forwarding {{ security_ssh_x11_forwarding }}
+
+ClientAliveInterval {{ security_ssh_client_alive_interval }}
+ClientAliveCountMax {{ security_ssh_client_alive_count_max }}
+
+Banner {{ security_banner_path }}

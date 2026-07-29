@@ -1,0 +1,67 @@
+---
+- name: Ensure SSH configuration drop-in directory exists
+  ansible.builtin.file:
+    path: "{{ security_sshd_dropin_directory }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Check SSH drop-in include directive
+  ansible.builtin.command:
+    cmd: >-
+      grep -E '^[[:space:]]*Include[[:space:]]+
+      /etc/ssh/sshd_config.d/\*\.conf'
+      {{ security_sshd_config_path }}
+  register: security_sshd_include_check
+  changed_when: false
+  failed_when: false
+
+- name: Ensure SSH drop-in configuration is included
+  ansible.builtin.lineinfile:
+    path: "{{ security_sshd_config_path }}"
+    line: "Include /etc/ssh/sshd_config.d/*.conf"
+    insertbefore: BOF
+    owner: root
+    group: root
+    mode: "0600"
+    backup: true
+    validate: "{{ security_sshd_binary_path }} -t -f %s"
+  when:
+    - security_sshd_include_check.rc != 0
+  notify: Reload SSH service
+
+- name: Deploy hardened SSH configuration
+  ansible.builtin.template:
+    src: sshd_security.conf.j2
+    dest: "{{ security_sshd_dropin_path }}"
+    owner: root
+    group: root
+    mode: "0600"
+  notify: Reload SSH service
+
+- name: Validate complete SSH daemon configuration
+  ansible.builtin.command:
+    cmd: "{{ security_sshd_binary_path }} -t"
+  changed_when: false
+
+- name: Display effective SSH root login policy
+  ansible.builtin.command:
+    cmd: "{{ security_sshd_binary_path }} -T"
+  register: security_sshd_effective_config
+  changed_when: false
+
+- name: Validate effective SSH security policies
+  ansible.builtin.assert:
+    that:
+      - "'permitrootlogin no' in security_sshd_effective_config.stdout"
+      - "'passwordauthentication no'
+        in security_sshd_effective_config.stdout"
+      - "'pubkeyauthentication yes'
+        in security_sshd_effective_config.stdout"
+      - "'permitemptypasswords no'
+        in security_sshd_effective_config.stdout"
+    fail_msg: >-
+      One or more SSH security policies are not effective.
+    success_msg: >-
+      Effective SSH security policies are configured correctly.

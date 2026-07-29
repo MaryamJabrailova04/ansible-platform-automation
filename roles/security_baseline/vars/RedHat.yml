@@ -1,0 +1,7 @@
+---
+security_ssh_service_name: sshd
+security_sshd_binary_path: /usr/sbin/sshd
+security_sshd_config_path: /etc/ssh/sshd_config
+security_sshd_dropin_directory: /etc/ssh/sshd_config.d
+security_sshd_dropin_path: >-
+  /etc/ssh/sshd_config.d/00-ansible-security.conf

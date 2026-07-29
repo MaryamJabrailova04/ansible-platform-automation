@@ -41,6 +41,10 @@
         - users
         - access
 
+    - role: security_baseline
+      tags:
+        - security
+
     - role: validation
       tags:
         - validation

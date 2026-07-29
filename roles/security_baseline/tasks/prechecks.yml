@@ -1,0 +1,54 @@
+---
+- name: Validate supported operating system family for security role
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['os_family'] in ['Debian', 'RedHat']
+    fail_msg: >-
+      Security baseline does not currently support
+      {{ ansible_facts['os_family'] }}.
+    success_msg: >-
+      Security baseline supports
+      {{ ansible_facts['os_family'] }} systems.
+
+- name: Validate current Ansible connection user
+  ansible.builtin.assert:
+    that:
+      - ansible_user != 'root'
+    fail_msg: >-
+      Security hardening must not be applied through a direct
+      root SSH connection.
+    success_msg: >-
+      Security hardening is running through the
+      {{ ansible_user }} automation account.
+
+- name: Check SSH daemon binary
+  ansible.builtin.stat:
+    path: "{{ security_sshd_binary_path }}"
+  register: security_sshd_binary
+
+- name: Validate SSH daemon binary exists
+  ansible.builtin.assert:
+    that:
+      - security_sshd_binary.stat.exists
+      - security_sshd_binary.stat.isreg
+    fail_msg: >-
+      SSH daemon binary was not found at
+      {{ security_sshd_binary_path }}.
+    success_msg: >-
+      SSH daemon binary was found successfully.
+
+- name: Check main SSH configuration file
+  ansible.builtin.stat:
+    path: "{{ security_sshd_config_path }}"
+  register: security_sshd_main_config
+
+- name: Validate main SSH configuration exists
+  ansible.builtin.assert:
+    that:
+      - security_sshd_main_config.stat.exists
+      - security_sshd_main_config.stat.isreg
+    fail_msg: >-
+      Main SSH configuration was not found at
+      {{ security_sshd_config_path }}.
+    success_msg: >-
+      Main SSH configuration exists.

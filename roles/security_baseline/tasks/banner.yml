@@ -1,0 +1,9 @@
+---
+- name: Configure remote login security banner
+  ansible.builtin.template:
+    src: issue.net.j2
+    dest: "{{ security_banner_path }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload SSH service

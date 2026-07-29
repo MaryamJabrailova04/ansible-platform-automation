@@ -13,3 +13,17 @@ automation_user_create_home: true
 automation_user_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAAbroopEKzwKmBXCU3h2aEnveFXTtI/dRr5zy9BvjlV ansible-automation"
 
 automation_user_passwordless_sudo: true
+
+
+# ==========================
+# Security Baseline
+# ==========================
+
+security_baseline_enabled: true
+
+security_ssh_hardening_enabled: true
+security_banner_enabled: true
+
+security_ssh_permit_root_login: "no"
+security_ssh_password_authentication: "no"
+security_ssh_pubkey_authentication: "yes"
