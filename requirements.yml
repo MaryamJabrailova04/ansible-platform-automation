@@ -1,4 +1,4 @@
 ---
 collections:
-  - name: ansible.posixy
+  - name: ansible.posix
 
